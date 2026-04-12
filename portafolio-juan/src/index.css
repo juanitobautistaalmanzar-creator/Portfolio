@@ -1,0 +1,19 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0a0f0a;
+  color: #e0e0e0;
+  font-family: 'Courier New', monospace;
+}
+
+:root {
+  --verde: #4ade80;
+  --verde-oscuro: #166534;
+  --fondo: #0a0f0a;
+  --tarjeta: #0d1a0d;
+  --borde: #1a3a1a;
+}
