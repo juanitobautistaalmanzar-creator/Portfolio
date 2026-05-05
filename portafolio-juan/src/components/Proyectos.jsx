@@ -2,7 +2,7 @@ const proyectos = [
   {
     titulo: "Escáner de Puertos",
     descripcion: "Escanea puertos, de interfaces, a un rango de batallas abiertas.",
-    github: "https://github.com/juanitobautistaalmanzar-creator"
+    github: "https://github.com/juanitobautistaalmanzar-creator/CYBERSAFE"
   },
   {
     titulo: "Web Vulnerable App",
