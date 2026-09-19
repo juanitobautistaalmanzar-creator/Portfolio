@@ -74,7 +74,7 @@ export default function BlogPost() {
 
   if (!post) {
     return (
-      <div style={{ padding: "60px", textAlign: "center" }}>
+      <div className="not-found" style={{ padding: "60px", textAlign: "center" }}>
         <MatrixBackground />
         <Navbar />
         <p style={{ color: "var(--verde)", marginTop: "100px" }}>Post no encontrado.</p>

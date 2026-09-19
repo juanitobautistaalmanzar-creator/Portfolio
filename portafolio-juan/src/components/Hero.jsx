@@ -35,7 +35,7 @@ export default function Hero() {
           Apasionado por la seguridad ofensiva y el desarrollo seguro de aplicaciones.
         </p>
 
-        <div style={{ display: "flex", gap: "16px" }}>
+        <div className="hero-actions" style={{ display: "flex", gap: "16px" }}>
           <a href="#proyectos" style={{
             padding: "12px 24px",
             border: "1px solid var(--verde)",

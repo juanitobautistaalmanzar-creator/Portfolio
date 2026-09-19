@@ -8,6 +8,7 @@ body {
   background-color: #0a0f0a;
   color: #e0e0e0;
   font-family: 'Courier New', monospace;
+  overflow-x: hidden;
 }
 
 :root {
@@ -36,9 +37,17 @@ html {
     gap: 12px !important;
   }
 
+  .navbar-links a {
+    font-size: 13px !important;
+  }
+
   .portfolio-section,
   .contact-section {
     padding: 16px 20px !important;
+  }
+
+  .portfolio-section > div {
+    padding: 22px 18px !important;
   }
 
   .contact-section {
@@ -56,6 +65,16 @@ html {
 
   .hero p {
     font-size: 16px !important;
+  }
+
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+    max-width: 300px;
+  }
+
+  .hero-actions a {
+    text-align: center;
   }
 
   .card-grid {
@@ -77,5 +96,23 @@ html {
 
   .blog-post h1 {
     font-size: 30px !important;
+  }
+
+  .contact-section a {
+    overflow-wrap: anywhere;
+  }
+
+  .not-found {
+    padding: 32px 20px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero h1 {
+    font-size: 36px !important;
+  }
+
+  .navbar-links {
+    flex-wrap: wrap;
   }
 }
