@@ -1,6 +1,6 @@
 export default function SobreMi() {
   return (
-    <section id="sobre-mi" style={{
+    <section id="sobre-mi" className="portfolio-section" style={{
       padding: "20px 60px"
     }}>
       <div style={{

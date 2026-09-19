@@ -1,6 +1,6 @@
 export default function HojaDeVida() {
   return (
-    <section id="cv" style={{ padding: "20px 60px" }}>
+    <section id="cv" className="portfolio-section" style={{ padding: "20px 60px" }}>
       <div style={{
         border: "1px solid var(--borde)",
         borderRadius: "8px",
@@ -17,7 +17,7 @@ export default function HojaDeVida() {
           Hoja de Vida
         </h2>
 
-        <div style={{ display: "flex", gap: "20px", justifyContent: "center" }}>
+        <div className="cv-actions" style={{ display: "flex", gap: "20px", justifyContent: "center" }}>
           <a href="/cv.pdf" download style={{
             display: "flex",
             alignItems: "center",
@@ -33,7 +33,7 @@ export default function HojaDeVida() {
             📄 Descargar CV
           </a>
 
-          <a href="/cv.pdf" target="_blank" style={{
+          <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" style={{
             display: "flex",
             alignItems: "center",
             gap: "10px",

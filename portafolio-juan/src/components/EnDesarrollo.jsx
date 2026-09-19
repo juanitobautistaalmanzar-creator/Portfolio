@@ -5,7 +5,7 @@ const proyectos = [
 
 export default function EnDesarrollo() {
   return (
-    <section style={{ padding: "20px 60px" }}>
+    <section className="portfolio-section" style={{ padding: "20px 60px" }}>
       <div style={{
         border: "1px solid var(--borde)",
         borderRadius: "8px",

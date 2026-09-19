@@ -17,3 +17,65 @@ body {
   --tarjeta: #0d1a0d;
   --borde: #1a3a1a;
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    padding: 14px 20px !important;
+    align-items: flex-start !important;
+    gap: 14px;
+    flex-direction: column;
+  }
+
+  .navbar-links {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px !important;
+  }
+
+  .portfolio-section,
+  .contact-section {
+    padding: 16px 20px !important;
+  }
+
+  .contact-section {
+    padding-bottom: 40px !important;
+  }
+
+  .hero {
+    min-height: 78vh !important;
+    padding: 0 24px !important;
+  }
+
+  .hero h1 {
+    font-size: 42px !important;
+  }
+
+  .hero p {
+    font-size: 16px !important;
+  }
+
+  .card-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .cv-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .cv-actions a {
+    justify-content: center;
+  }
+
+  .blog-post {
+    padding: 32px 24px 56px !important;
+  }
+
+  .blog-post h1 {
+    font-size: 30px !important;
+  }
+}

@@ -18,7 +18,7 @@ const techs = [
 
 export default function Tecnologias() {
   return (
-    <section style={{ padding: "20px 60px" }}>
+    <section className="portfolio-section" style={{ padding: "20px 60px" }}>
       <div style={{
         border: "1px solid var(--borde)",
         borderRadius: "8px",

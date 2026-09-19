@@ -98,7 +98,7 @@ export default function BlogPost() {
       <MatrixBackground />
       <Navbar />
 
-      <div style={{ maxWidth: "800px", margin: "0 auto", padding: "40px 60px 80px" }}>
+      <div className="blog-post" style={{ maxWidth: "800px", margin: "0 auto", padding: "40px 60px 80px" }}>
 
         <button onClick={() => navigate("/")} style={{
           display: "flex",

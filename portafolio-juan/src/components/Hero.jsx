@@ -1,6 +1,6 @@
 export default function Hero() {
   return (
-    <section style={{
+    <section id="inicio" className="hero" style={{
       minHeight: "90vh",
       display: "flex",
       alignItems: "center",
@@ -48,7 +48,7 @@ export default function Hero() {
             Ver Proyectos
           </a>
 
-          <a href="#cv" style={{
+          <a href="/cv.pdf" download style={{
             padding: "12px 24px",
             border: "1px solid #555",
             color: "#e0e0e0",

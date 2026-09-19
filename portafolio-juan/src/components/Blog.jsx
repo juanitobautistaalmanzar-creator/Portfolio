@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const posts = [
   { titulo: "Qué es SQL Injection?", slug: "sql-injection", icono: "💉" },
@@ -7,10 +7,8 @@ const posts = [
 ];
 
 export default function Blog() {
-  const navigate = useNavigate();
-
   return (
-    <section style={{ padding: "20px 60px" }}>
+    <section className="portfolio-section" style={{ padding: "20px 60px" }}>
       <div style={{
         border: "1px solid var(--borde)",
         borderRadius: "8px",
@@ -27,21 +25,23 @@ export default function Blog() {
           Blog de Seguridad
         </h2>
 
-        <div style={{
+        <div className="card-grid" style={{
           display: "grid",
           gridTemplateColumns: "repeat(3, 1fr)",
           gap: "20px"
         }}>
           {posts.map((post) => (
-            <div
+            <Link
               key={post.slug}
-              onClick={() => navigate("/blog/" + post.slug)}
+              to={`/blog/${post.slug}`}
+              aria-label={`Leer: ${post.titulo}`}
               style={{
                 border: "1px solid var(--borde)",
                 borderRadius: "6px",
                 overflow: "hidden",
                 backgroundColor: "rgba(0,0,0,0.3)",
                 cursor: "pointer",
+                textDecoration: "none",
                 transition: "border-color 0.2s, transform 0.2s"
               }}
               onMouseEnter={(e) => {
@@ -74,7 +74,7 @@ export default function Blog() {
                   {post.titulo}
                 </p>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </div>

@@ -2,7 +2,7 @@ export default function Navbar() {
   const links = ["Inicio", "Proyectos", "CV", "Contacto"];
 
   return (
-    <nav style={{
+    <nav className="navbar" aria-label="Navegación principal" style={{
       display: "flex",
       justifyContent: "space-between",
       alignItems: "center",
@@ -19,7 +19,7 @@ export default function Navbar() {
         <span style={{ fontWeight: "bold", fontSize: "18px" }}>Juan Almanzar</span>
       </div>
 
-      <div style={{ display: "flex", gap: "32px" }}>
+      <div className="navbar-links" style={{ display: "flex", gap: "32px" }}>
         {links.map((item) => (
           <a
             key={item}

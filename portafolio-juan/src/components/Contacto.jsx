@@ -21,7 +21,7 @@ const contactos = [
 
 export default function Contacto() {
   return (
-    <section id="contacto" style={{ padding: "20px 60px 60px 60px" }}>
+    <section id="contacto" className="portfolio-section contact-section" style={{ padding: "20px 60px 60px 60px" }}>
       <div style={{
         border: "1px solid var(--borde)",
         borderRadius: "8px",

@@ -1,25 +1,24 @@
 const proyectos = [
   {
     titulo: "Escáner de Puertos",
-    descripcion: "Escanea puertos, de interfaces, a un rango de batallas abiertas.",
+    descripcion: "Herramienta para explorar puertos abiertos en hosts y rangos de red.",
     github: "https://github.com/juanitobautistaalmanzar-creator/CYBERSAFE"
   },
   {
     titulo: "Web Vulnerable App",
-    descripcion: "Descargue tantos ataques y múltiples interfaces gratis.",
-    github: "https://github.com/juanitobautistaalmanzar-creator",
-    demo: "#"
+    descripcion: "Aplicación de práctica para entender y prevenir vulnerabilidades web comunes.",
+    github: "https://github.com/juanitobautistaalmanzar-creator"
   },
   {
     titulo: "Password Cracker",
-    descripcion: "Command proyector en alta potencia. Distaccivr de procesos.",
+    descripcion: "Proyecto de línea de comandos para estudiar la seguridad de contraseñas.",
     github: "https://github.com/juanitobautistaalmanzar-creator"
   }
 ];
 
 export default function Proyectos() {
   return (
-    <section id="proyectos" style={{ padding: "20px 60px" }}>
+    <section id="proyectos" className="portfolio-section" style={{ padding: "20px 60px" }}>
       <div style={{
         border: "1px solid var(--borde)",
         borderRadius: "8px",
@@ -36,7 +35,7 @@ export default function Proyectos() {
           Proyectos Terminados
         </h2>
 
-        <div style={{
+        <div className="card-grid" style={{
           display: "grid",
           gridTemplateColumns: "repeat(3, 1fr)",
           gap: "20px"
@@ -67,7 +66,7 @@ export default function Proyectos() {
               </p>
 
               <div style={{ display: "flex", gap: "10px" }}>
-                <a href={p.github} style={{
+              <a href={p.github} target="_blank" rel="noopener noreferrer" style={{
                   padding: "7px 16px",
                   border: "1px solid var(--verde)",
                   color: "var(--verde)",
@@ -78,7 +77,7 @@ export default function Proyectos() {
                   Ver en Github
                 </a>
                 {p.demo && (
-                  <a href={p.demo} style={{
+                  <a href={p.demo} target="_blank" rel="noopener noreferrer" style={{
                     padding: "7px 16px",
                     border: "1px solid #555",
                     color: "#e0e0e0",
