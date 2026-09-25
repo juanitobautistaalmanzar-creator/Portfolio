@@ -1,66 +1,78 @@
-const techs = [
+const techCategories = [
   {
-    icono: "JS",
-    nombre: "JavaScript | Python",
-    color: "#f7df1e"
+    categoria: "Ciberseguridad & Redes",
+    icono: "🛡️",
+    skills: ["OWASP Top 10", "Linux (Debian/Kali)", "Nmap", "Wireshark", "Burp Suite", "Redes TCP/IP", "Seguridad Ofensiva"],
   },
   {
-    icono: "⚛",
-    nombre: "React | Node.js",
-    color: "#61dafb"
+    categoria: "Desarrollo & Backend",
+    icono: "⚙️",
+    skills: ["Python", "JavaScript (Node.js)", "Express", "REST APIs", "SQL / PostgreSQL", "Autenticación JWT / bcrypt"],
   },
   {
-    icono: "🐧",
-    nombre: "Linux | OWASP | Redes",
-    color: "#ffffff"
-  }
+    categoria: "Frontend & Herramientas",
+    icono: "💻",
+    skills: ["React 19", "Vite", "Git & GitHub", "Docker básico", "Bash Scripting", "HTML5 & CSS3"],
+  },
 ];
 
 export default function Tecnologias() {
   return (
-    <section className="portfolio-section" style={{ padding: "20px 60px" }}>
-      <div style={{
-        border: "1px solid var(--borde)",
-        borderRadius: "8px",
-        padding: "28px 32px",
-        backgroundColor: "rgba(13, 26, 13, 0.7)",
-        backdropFilter: "blur(4px)"
-      }}>
-        <h2 style={{
-          color: "var(--verde)",
-          fontSize: "18px",
-          marginBottom: "24px",
-          fontWeight: "600"
-        }}>
-          Tecnologias
-        </h2>
+    <section id="tecnologias" className="portfolio-section" style={{ padding: "20px 60px" }}>
+      <div className="section-card">
+        <h2 className="section-title">Habilidades y Tecnologías</h2>
 
-        <div style={{
-          display: "flex",
-          gap: "40px",
-          flexWrap: "wrap"
-        }}>
-          {techs.map((t) => (
-            <div key={t.nombre} style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "12px"
-            }}>
-              <span style={{
-                fontSize: "28px",
-                color: t.color,
-                fontWeight: "bold",
-                minWidth: "36px",
-                textAlign: "center"
-              }}>
-                {t.icono}
-              </span>
-              <span style={{
-                color: "#c0c0c0",
-                fontSize: "15px"
-              }}>
-                {t.nombre}
-              </span>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            gap: "20px",
+          }}
+        >
+          {techCategories.map((cat) => (
+            <div
+              key={cat.categoria}
+              style={{
+                backgroundColor: "rgba(0, 0, 0, 0.4)",
+                border: "1px solid var(--borde)",
+                borderRadius: "8px",
+                padding: "20px",
+                transition: "border-color 0.2s ease, transform 0.2s ease",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = "var(--verde)";
+                e.currentTarget.style.transform = "translateY(-3px)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = "var(--borde)";
+                e.currentTarget.style.transform = "translateY(0)";
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "16px" }}>
+                <span style={{ fontSize: "20px" }}>{cat.icono}</span>
+                <h3 style={{ color: "#ffffff", fontSize: "15px", fontWeight: "600" }}>
+                  {cat.categoria}
+                </h3>
+              </div>
+
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                {cat.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    style={{
+                      padding: "6px 12px",
+                      borderRadius: "4px",
+                      fontSize: "12px",
+                      backgroundColor: "rgba(26, 58, 26, 0.4)",
+                      border: "1px solid rgba(74, 222, 128, 0.2)",
+                      color: "#e0e0e0",
+                      fontFamily: "monospace",
+                    }}
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
           ))}
         </div>

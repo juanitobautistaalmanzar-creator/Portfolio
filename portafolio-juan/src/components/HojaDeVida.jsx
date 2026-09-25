@@ -1,51 +1,67 @@
 export default function HojaDeVida() {
+  const puntosClave = [
+    { label: "Educación", valor: "Estudiante de Ingeniería Informática" },
+    { label: "Especialización", valor: "Ciberseguridad Ofensiva & Desarrollo Web" },
+    { label: "Idiomas", valor: "Español (Nativo) | Inglés (Técnico)" },
+    { label: "Disponibilidad", valor: "Prácticas, Pasantías & Proyectos" },
+  ];
+
   return (
     <section id="cv" className="portfolio-section" style={{ padding: "20px 60px" }}>
-      <div style={{
-        border: "1px solid var(--borde)",
-        borderRadius: "8px",
-        padding: "28px 32px",
-        backgroundColor: "rgba(13, 26, 13, 0.7)",
-        backdropFilter: "blur(4px)"
-      }}>
-        <h2 style={{
-          color: "var(--verde)",
-          fontSize: "18px",
-          marginBottom: "24px",
-          fontWeight: "600"
-        }}>
-          Hoja de Vida
-        </h2>
+      <div className="section-card">
+        <h2 className="section-title">Currículum Vitae (CV)</h2>
 
-        <div className="cv-actions" style={{ display: "flex", gap: "20px", justifyContent: "center" }}>
-          <a href="/cv.pdf" download style={{
+        {/* Resumen rápido */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+            gap: "14px",
+            marginBottom: "28px",
+          }}
+        >
+          {puntosClave.map((item) => (
+            <div
+              key={item.label}
+              style={{
+                backgroundColor: "rgba(0, 0, 0, 0.3)",
+                border: "1px solid var(--borde)",
+                borderRadius: "6px",
+                padding: "14px 16px",
+              }}
+            >
+              <div style={{ color: "var(--verde)", fontSize: "12px", fontFamily: "monospace", marginBottom: "4px" }}>
+                {item.label}
+              </div>
+              <div style={{ color: "#f3f4f6", fontSize: "14px", fontWeight: "500" }}>
+                {item.valor}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Botones de acción */}
+        <div
+          className="cv-actions"
+          style={{
             display: "flex",
-            alignItems: "center",
-            gap: "10px",
-            padding: "12px 32px",
-            border: "1px solid var(--verde)",
-            borderRadius: "6px",
-            color: "var(--verde)",
-            textDecoration: "none",
-            fontSize: "15px",
-            backgroundColor: "rgba(74, 222, 128, 0.05)"
-          }}>
-            📄 Descargar CV
+            gap: "16px",
+            justifyContent: "center",
+            paddingTop: "8px",
+          }}
+        >
+          <a href="/cv.pdf" download className="btn-cyber-primary" style={{ padding: "12px 28px" }}>
+            <span>📄 Descargar CV en PDF</span>
           </a>
 
-          <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "10px",
-            padding: "12px 32px",
-            border: "1px solid var(--verde)",
-            borderRadius: "6px",
-            color: "var(--verde)",
-            textDecoration: "none",
-            fontSize: "15px",
-            backgroundColor: "rgba(74, 222, 128, 0.05)"
-          }}>
-            📋 Ver CV
+          <a
+            href="/cv.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-cyber-secondary"
+            style={{ padding: "12px 28px" }}
+          >
+            <span>👁️ Visualizar en el Navegador</span>
           </a>
         </div>
       </div>

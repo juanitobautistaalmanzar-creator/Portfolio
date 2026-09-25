@@ -1,94 +1,48 @@
+import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import MatrixBackground from "./MatrixBackground";
 import Navbar from "./Navbar";
-
-const posts = {
-  "sql-injection": {
-    titulo: "Qué es SQL Injection?",
-    fecha: "Marzo 2026",
-    contenido: [
-      {
-        subtitulo: "¿Qué es?",
-        texto: "SQL Injection es uno de los ataques más comunes en aplicaciones web. Ocurre cuando un atacante inserta código SQL malicioso en un campo de entrada, engañando a la base de datos para que ejecute comandos no autorizados."
-      },
-      {
-        subtitulo: "Ejemplo básico",
-        texto: "Imagina un login que hace esta consulta: SELECT * FROM usuarios WHERE usuario='admin' AND password='1234'. Un atacante puede escribir en el campo de usuario: admin' -- y la consulta se convierte en: SELECT * FROM usuarios WHERE usuario='admin' -- AND password='...' ignorando la contraseña."
-      },
-      {
-        subtitulo: "¿Cómo prevenirlo?",
-        texto: "Usa consultas preparadas (prepared statements), valida y escapa los datos del usuario, y nunca construyas consultas SQL concatenando strings directamente. Frameworks como Sequelize o Prisma en Node.js te ayudan a evitar esto automáticamente."
-      }
-    ]
-  },
-  "proteger-login": {
-    titulo: "Cómo proteger tu login",
-    fecha: "Marzo 2026",
-    contenido: [
-      {
-        subtitulo: "El problema",
-        texto: "La mayoría de los ataques a aplicaciones web apuntan al sistema de autenticación. Un login mal implementado puede dar acceso total a un atacante en segundos."
-      },
-      {
-        subtitulo: "Usa bcrypt para las contraseñas",
-        texto: "Nunca guardes contraseñas en texto plano. Usa bcrypt para hashearlas antes de guardarlas en la base de datos. En Node.js: const hash = await bcrypt.hash(password, 10). Así aunque roben la base de datos, no podrán ver las contraseñas reales."
-      },
-      {
-        subtitulo: "Agrega rate limiting",
-        texto: "Limita los intentos de login fallidos. Con la librería express-rate-limit puedes bloquear una IP después de 5 intentos fallidos en 15 minutos. Esto previene ataques de fuerza bruta."
-      },
-      {
-        subtitulo: "Implementa 2FA",
-        texto: "La autenticación de dos factores añade una capa extra de seguridad. Aunque el atacante tenga la contraseña, necesita también acceso al teléfono del usuario para entrar."
-      }
-    ]
-  },
-  "consejos-ciberseguridad": {
-    titulo: "Consejos de ciberseguridad",
-    fecha: "Marzo 2026",
-    contenido: [
-      {
-        subtitulo: "1. Mantén todo actualizado",
-        texto: "La mayoría de los ataques exitosos explotan vulnerabilidades conocidas en software desactualizado. Actualiza tu sistema operativo, dependencias de Node.js y librerías regularmente."
-      },
-      {
-        subtitulo: "2. Usa HTTPS siempre",
-        texto: "Nunca envíes datos sensibles por HTTP. HTTPS cifra la comunicación entre el navegador y el servidor, protegiendo contraseñas y datos personales de ataques man-in-the-middle."
-      },
-      {
-        subtitulo: "3. Principio de mínimo privilegio",
-        texto: "Cada componente de tu aplicación debe tener solo los permisos que necesita. El usuario de base de datos de tu app no debería poder borrar tablas si solo necesita leer y escribir datos."
-      },
-      {
-        subtitulo: "4. Valida en el servidor",
-        texto: "Nunca confíes solo en la validación del frontend. Un atacante puede saltarse cualquier validación de JavaScript. Siempre valida y sanitiza los datos en el servidor."
-      }
-    ]
-  }
-};
+import { getPostBySlug } from "../data/posts";
 
 export default function BlogPost() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const post = posts[slug];
+  const [copiado, setCopiado] = useState(false);
+
+  const post = getPostBySlug(slug);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    if (post) {
+      document.title = `${post.titulo} | Juan Almanzar`;
+    }
+    return () => {
+      document.title = "Juan Almanzar | Ciberseguridad y Desarrollo Web";
+    };
+  }, [post]);
+
+  const handleCopiarEnlace = () => {
+    navigator.clipboard.writeText(window.location.href);
+    setCopiado(true);
+    setTimeout(() => setCopiado(false), 2000);
+  };
 
   if (!post) {
     return (
-      <div className="not-found" style={{ padding: "60px", textAlign: "center" }}>
+      <div>
         <MatrixBackground />
         <Navbar />
-        <p style={{ color: "var(--verde)", marginTop: "100px" }}>Post no encontrado.</p>
-        <button onClick={() => navigate("/")} style={{
-          marginTop: "20px",
-          padding: "10px 24px",
-          border: "1px solid var(--verde)",
-          color: "var(--verde)",
-          background: "transparent",
-          cursor: "pointer",
-          fontSize: "15px"
-        }}>
-          Volver al inicio
-        </button>
+        <div className="not-found" style={{ padding: "80px 20px", textAlign: "center" }}>
+          <p style={{ color: "var(--verde)", fontSize: "18px", marginBottom: "16px" }}>
+            [!] Error 404: Artículo no encontrado.
+          </p>
+          <button
+            onClick={() => navigate("/")}
+            className="btn-cyber-primary"
+          >
+            ← Volver al inicio
+          </button>
+        </div>
       </div>
     );
   }
@@ -98,64 +52,149 @@ export default function BlogPost() {
       <MatrixBackground />
       <Navbar />
 
-      <div className="blog-post" style={{ maxWidth: "800px", margin: "0 auto", padding: "40px 60px 80px" }}>
+      <article
+        className="blog-post"
+        style={{
+          maxWidth: "800px",
+          margin: "0 auto",
+          padding: "48px 40px 80px",
+        }}
+      >
+        {/* Barra superior de navegación del artículo */}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "36px",
+          }}
+        >
+          <button
+            onClick={() => navigate("/")}
+            className="btn-cyber-secondary"
+            style={{ padding: "8px 16px", fontSize: "13px" }}
+          >
+            ← Volver al portafolio
+          </button>
 
-        <button onClick={() => navigate("/")} style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "8px",
-          padding: "8px 18px",
-          border: "1px solid var(--borde)",
-          color: "#888",
-          background: "transparent",
-          cursor: "pointer",
-          fontSize: "14px",
-          borderRadius: "4px",
-          marginBottom: "40px"
-        }}>
-          ← Volver
-        </button>
+          <button
+            onClick={handleCopiarEnlace}
+            className="btn-cyber-secondary"
+            style={{ padding: "8px 16px", fontSize: "13px" }}
+          >
+            {copiado ? "✓ Enlace copiado" : "🔗 Compartir"}
+          </button>
+        </div>
 
-        <p style={{ color: "var(--verde)", fontSize: "13px", marginBottom: "10px" }}>
-          {post.fecha}
-        </p>
+        {/* Metadatos del post */}
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
+          <span className="tag-pill">{post.categoria}</span>
+          <span style={{ color: "#6b7280", fontSize: "13px" }}>•</span>
+          <span style={{ color: "var(--verde)", fontSize: "13px", fontFamily: "monospace" }}>
+            {post.fecha}
+          </span>
+          <span style={{ color: "#6b7280", fontSize: "13px" }}>•</span>
+          <span style={{ color: "#9ca3af", fontSize: "13px", fontFamily: "monospace" }}>
+            ⏱ {post.tiempoLectura} de lectura
+          </span>
+        </div>
 
-        <h1 style={{
-          color: "#ffffff",
-          fontSize: "36px",
-          fontWeight: "bold",
-          marginBottom: "40px",
-          lineHeight: "1.3"
-        }}>
+        {/* Título Principal */}
+        <h1
+          style={{
+            color: "#ffffff",
+            fontSize: "36px",
+            fontWeight: "bold",
+            marginBottom: "28px",
+            lineHeight: "1.3",
+            letterSpacing: "-0.5px",
+          }}
+        >
           {post.titulo}
         </h1>
 
-        <div style={{
-          borderTop: "1px solid var(--borde)",
-          paddingTop: "32px"
-        }}>
+        {/* Resumen */}
+        <p
+          style={{
+            color: "#d1d5db",
+            fontSize: "16px",
+            lineHeight: "1.8",
+            marginBottom: "36px",
+            borderLeft: "3px solid var(--verde)",
+            paddingLeft: "16px",
+            fontStyle: "italic",
+            backgroundColor: "rgba(74, 222, 128, 0.03)",
+            padding: "14px 18px",
+            borderRadius: "0 6px 6px 0",
+          }}
+        >
+          {post.descripcion}
+        </p>
+
+        {/* Contenido */}
+        <div
+          style={{
+            borderTop: "1px solid var(--borde)",
+            paddingTop: "32px",
+          }}
+        >
           {post.contenido.map((seccion) => (
-            <div key={seccion.subtitulo} style={{ marginBottom: "32px" }}>
-              <h2 style={{
-                color: "var(--verde)",
-                fontSize: "18px",
-                marginBottom: "12px",
-                fontWeight: "600"
-              }}>
-                {seccion.subtitulo}
+            <div key={seccion.subtitulo} style={{ marginBottom: "36px" }}>
+              <h2
+                style={{
+                  color: "var(--verde)",
+                  fontSize: "19px",
+                  marginBottom: "14px",
+                  fontWeight: "600",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px",
+                }}
+              >
+                <span>&gt;</span> {seccion.subtitulo}
               </h2>
-              <p style={{
-                color: "#c0c0c0",
-                fontSize: "15px",
-                lineHeight: "1.8"
-              }}>
+              <p
+                style={{
+                  color: "#d1d5db",
+                  fontSize: "15px",
+                  lineHeight: "1.9",
+                  whiteSpace: "pre-line",
+                }}
+              >
                 {seccion.texto}
               </p>
             </div>
           ))}
         </div>
 
-      </div>
+        {/* Footer del Post */}
+        <div
+          style={{
+            marginTop: "48px",
+            padding: "24px",
+            border: "1px solid var(--borde)",
+            borderRadius: "8px",
+            backgroundColor: "rgba(13, 26, 13, 0.5)",
+            textAlign: "center",
+          }}
+        >
+          <p style={{ color: "#9ca3af", fontSize: "14px", marginBottom: "16px" }}>
+            ¿Tienes dudas o te interesa colaborar en un proyecto de seguridad?
+          </p>
+          <button
+            onClick={() => {
+              navigate("/");
+              setTimeout(() => {
+                const el = document.getElementById("contacto");
+                if (el) el.scrollIntoView({ behavior: "smooth" });
+              }, 100);
+            }}
+            className="btn-cyber-primary"
+          >
+            Hablemos por Contacto →
+          </button>
+        </div>
+      </article>
     </div>
   );
 }
